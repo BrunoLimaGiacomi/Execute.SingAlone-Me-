@@ -361,3 +361,10 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# Local soundtrack
+*.mp3
+*.wav
+*.flac
+*.m4a
+*.ogg

@@ -1,473 +1,154 @@
-﻿using System;
-using System.Collections;
+using System;
 using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using System.IO;
-using System.CodeDom.Compiler;
+using C = System.ConsoleColor;
 
 namespace Execute.SingAlone_Me_
 {
-    internal  static class world
+    internal sealed class Cue
     {
-        public static void readFile(string fileName)
+        public readonly double At;
+        public readonly string Caption, Command, Art;
+        public readonly Scene Scene;
+
+        public Cue(double at, string caption, string command, string art)
         {
-            string filePath = fileName;
-            try
-            {
-                using (StreamReader reader = new StreamReader(filePath + ".txt"))
-                {
-                    string line;
-                    while ((line = reader.ReadLine()) != null)
-                    {
-                        Console.WriteLine(line);
-                        Thread.Sleep(5);
-                    }
-                }
-            }
-            catch (FileNotFoundException)
-            {
-                Console.WriteLine("The file could not be found.");
-            }
-            catch (IOException)
-            {
-                Console.WriteLine("An error occurred while reading the file.");
-            }
-        }
-        public static void readFileColor(string fileName)
-        {
-            string filePath = fileName;
-            try
-            {
-                using (StreamReader reader = new StreamReader(filePath + ".txt"))
-                {
-                    string line;
-                    while ((line = reader.ReadLine()) != null)
-                    {
-                        foreach (char c in line)
-                        {
-                            // Change color based on the character
-                            if (c == '+')
-                            {
-                                Console.ForegroundColor = ConsoleColor.Red;
-                            }
-                            else if (c == '$' || c == 'X')
-                            {
-                                Console.ForegroundColor = ConsoleColor.Yellow;
-                            }
-                            else
-                            {
-                                // Reset to default color for other characters
-                                Console.ResetColor();
-                            }
-
-                            // Print the character
-                            Console.Write(c);
-
-                            // Reset the color after printing each character
-                            Console.ResetColor();
-                        }
-                        // Print a new line after each line in the file
-                        Console.WriteLine();
-
-                        // Adding a small delay
-                        Thread.Sleep(5);
-                    }
-                }
-            }
-            catch (FileNotFoundException)
-            {
-                Console.WriteLine("The file could not be found.");
-            }
-            catch (IOException)
-            {
-                Console.WriteLine("An error occurred while reading the file.");
-            }
-        }
-        public static void slowType(string text, int delayMilliseconds, bool newLine, int spaceNumber, string color)
-        {
-            TimeSpan delay = TimeSpan.FromMilliseconds(delayMilliseconds);
-            Console.ForegroundColor = ConsoleColor.Green;
-            switch (color)
-            {
-                case "green":
-                    Console.ForegroundColor = ConsoleColor.Green;
-                    break;
-                case "blue":
-                    Console.ForegroundColor = ConsoleColor.Cyan;
-                    break;
-                case "yellow":
-                    Console.ForegroundColor = ConsoleColor.Yellow;
-                    break;
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
-            Console.Write("[Console] ");
-            foreach (char c in text)
-            {
-                Console.Write(c);
-                Thread.Sleep(delay);
-            }
-            if (newLine)
-            {
-                Console.WriteLine("");
-                for (int i = 0; i < spaceNumber; i++)
-                {
-                    Console.WriteLine("");
-                }
-            }
-            Console.ResetColor();
-
-
-        }
-        public static void slowType2(string text,string name, int delayMilliseconds, bool newLine, int spaceNumber, string color)
-        {
-            TimeSpan delay = TimeSpan.FromMilliseconds(delayMilliseconds);
-            Console.ForegroundColor = ConsoleColor.Green;
-            switch (color)
-            {
-                case "green":
-                    Console.ForegroundColor = ConsoleColor.Green;
-                    break;
-                case "blue":
-                    Console.ForegroundColor = ConsoleColor.Cyan;
-                    break;
-                case "yellow":
-                    Console.ForegroundColor = ConsoleColor.Yellow;
-                    break;
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
-            }
-            Console.Write(name+ " ");
-            foreach (char c in text)
-            {
-                Console.Write(c);
-                Thread.Sleep(delay);
-            }
-            if (newLine)
-            {
-                Console.WriteLine("");
-                for (int i = 0; i < spaceNumber; i++)
-                {
-                    Console.WriteLine("");
-                }
-            }
-            Console.ResetColor();
-
-
+            At = at;
+            Caption = caption;
+            Command = command;
+            Art = art;
         }
 
-        public static void worldExecuteMe()
-        {
-            slowType("Switch on the Power Line", 50,true,0,"");
-            readFile("textFiles/logoRhine");
-            slowType("Remember to Put on -- P R O T E C T I O N", 50, true, 2, "");
-            Console.WriteLine("\u001b[33m>encryptEnigma();\u001b[0m");
-            simulateLoading("Encryption Set",20,10);
-            Console.WriteLine("");
-            slowType("Lay down your pieces and let's begin \u001b[33m objectCreation(); \u001b[0m", 50, true, 0, "");
-            animateText("[Console]Fill in my data.", "", "green", 5,false);
-            readFile("textFiles/createObject");
-            slowType("Parameters. ", 70, true, 0, "");
-            List<string> listy = new List<string> { "bVJijcss", "ijcssjzpTjH9no@K-emz", "1+Rza-<cT+G\"sC6IhJci!b ", "8V!g8WFkHzm<", "9no@K-emz", "56.23.15  >> Rotors ON " };
-            encryptWall(3,listy);
-            slowType("Initialization.", 60, true, 0, "");
-            Console.ForegroundColor = ConsoleColor.Red;
-            readFile("textFiles/getError");
-            Console.ResetColor();
-            animateText("world.toggleValidity(false)", "", "yellow", 3, false);
-            animateText("world.toggleTelementary(false)", "", "yellow", 3, false);
-            simulateLoading(" Applyting World Settings",10,10);
-            slowType("Setup our new world", 40, true, 0, "");
-            animateText("World world = new World(5);", "", "yellow", 1, false);
-            animateText("world.addThing(me);", "", "yellow", 1, false);
-            animateText("world.addThing(You);", "", "yellow", 1, false);
-            slowType("let's begin...", 30, true, 0, "");
-            slowType("T H E  S I M U L A T I O N ::", 45, true, 0, "");
-            Console.Clear();
-            animateText("world.activateSimulation()", "", "yellow", 5, false);
-            simulateWorld(1);
-            readFile("textFiles/getServer");
-            Thread.Sleep(180);
-            //2nd Chorus
-            ////
-            readFile("textFiles/newWorldSettings");
-            slowType("If I'm a set of points.", 50, true, 0, "");
-            slowType("then I will give you my dimensions", 45, false, 0, "");
-            animateText("getDimension();", "[Console] then I will give you my", "green", 5, true);
-            readFile("textFiles/getDimension");
-            slowType("If I'm a circle.", 70, true, 0, "");
-            slowType("then I will give you my circumference.", 45, false, 0, "");
-            animateText("getCircumference();", "[Console] then I will give you my ", "green", 5, true);
-            readFile("textFiles/getCircumference");
-            slowType("If I'm a sineWave.", 50, true, 0, "");
-            slowType("then you can sit on all my tangents", 50, false, 0, "");
-            animateText("getTangents()", "[Console]", "green", 5, false);
-            readFile("textFiles/getTangent");
-            slowType("If I approach infinty", 70, true, 0, "");
-            animateText("[Console] then you can be my limitations", "", "green", 10, true);
-            List<string> infinity = new List<string> { " 22145432389", "    32312421424242", "     4124143545433", "       █████████", "         ███████████████", "you.appplyLimitation(me,int.max);" };
-            encryptWall(1, infinity);   
-            slowType("Switch my Current", 80, true, 0, "");
-            List<string> ACDC = new List<string> { "DC ---> AC", "Conve", "Converting...", "Converting.. to AC to DC", "████████████████████████████████████ 98%   ", "               Converted AC to DC               " };
-            encryptWall(1, ACDC);           
-            slowType("And then blind my Vision", 70, true, 0, "");
-            slowType("So dizzy,", 120, true, 0, "");
-            animateText("WARNING: Setting me.toggleVision() OFF will ----", "", "yellow", 5, false);
-            animateText("WARNING: Setting me.toggleVision() OFF will ----", "", "yellow", 5, false);
-            slowType("So dizzy", 120, true, 0, "");
-            animateText("world.disableWarnings()","","yellow", 5, false);
-            slowType("Oh, we can travel to... ", 80, true, 0, "");
-            slowType("AB to BC", 120, true, 0, "");
-            animateText("Year: 2332 BC", "[World] Setting Date to: ", "", 5, false);
-            List<string> timeTravel = new List<string> { "[World] Setting Locations:████████████ ", "[World]: Setting Locations: BABY████████████ ", "[World]: Setting Locations: BABYLON, Year: 2332 B.C " };
-            encryptWall(1, timeTravel);
-            slowType("And we can unite to", 70, true, 0, "");
-            readFile("textFiles/getDeeply1");
-            slowType("soo deeply,", 80, true, 0, "");
-            animateText("me.addLover('you')", "", "yellow", 3, false);
-            slowType("soo deeply", 80, true, 0, "");
-            animateText("you.addLover('me')", "", "yellow", 3, false);
-            slowType("If I can", 110, true, 0, "");
-            slowType("If I can", 110, true, 0, "");
-            slowType("give you all the", 60, true, 0, "");
-            slowType("S T I M U L A T I O N S", 60, true, 0, "");
-            animateText("you.getAffections();", "[World] Applying 'You' ", "", 3, false);
-            slowType("Then I can, then I can be your only S A S T I F A C T I O N", 40, true, 0, "");
-            animateText("world.removeCharacters('all','nonEssential');", "", "yellow", 3, false);
-            animateText("[REDACTED]", "[World] Deleting Character: ", "", 2, false);
-            animateText("[REDACTED]", "[World] Deleting Character: ","", 2, false);
-            slowType("If I can make you happy,", 50, true, 0, "");
-            slowType("I will run the  \u001b[31mworld.execution();\u001b[0m", 50, true, 0, "");
-            animateText("Simulation already Active", "[World] ", "", 2, false);
-            readFile("textFiles/newWorldSettings");
-            slowType("Though we are trapped in this STRANGE, strange simulation", 40, true, 0, "");
-            slowType("If I'm an eggplant", 90, true, 0, "");
-            readFile("textFiles/getEggplant");
-            slowType("the I will you my nutrients", 70, true, 0, "");
-            animateText("if(me is Eggplant) =>you.addAttribute(me.getAttribute('nutrients'))", "", "", 2, false);
-            slowType("If I'm a tomato,", 85, true, 0, "");
-            animateText("if(me is Apple) => you.addAttribute(me.getAttribute('antioxidants'))", "", "", 2, false);
-            slowType("then I will give you antioxidants", 60, true, 0, "");
-            readFile("textFiles/getTomato");
-            slowType("If I'm a tabby cat,", 87, true, 0, "");
-            animateText("if(me is Cat){ => you.addAttribute(me.getLanguage('meow'))", "", "", 2, false);
-            slowType("then I will purr for your enjoyment", 50, true, 0, "");
-            readFile("textFiles/getCat");
-            slowType("If I'm the only \u001b[31mGOD\u001b[0m,", 40, true, 0, "");
-            animateText("[REDACTED] as Owner", "[World] Set player ", "", 2, false);
-            animateText("[REDACTED] as Owner", "[World] Set player ", "", 2, false);
-            animateText("[REDACTED] as Owner", "[World] Set player ", "", 2, false);
-            slowType("then you're the proof of my ", 50, false, 0, "");
-            animateText("E X I S T A N C E", "[World] Set player", "red", 3, false);
-            slowType("Switch my gender to \u001b[31mF to M\u001b[0m", 75, true, 0, "");
-            animateText("Male", "[World] Set player's gender:", "", 3, false);
-            slowType("And then do whatever from \u001b[31mAM to PM\u001b[0m", 70, true, 1, "");
-            animateText("UTC + 8", "[World] Changing Timezone:", "", 5, false);
-            animateText("4:23 P.M 22/10/2023", "[World] Updating Time: ", "", 5, false);
-            slowType("Oh, switch my role \u001b[31mS to M\u001b[0m", 85, true, 1, "");
-            slowType("me.toggleLovable())", 55, true, 0, "yellow");
-            slowType("So we can enter the trance, the trance", 60, true, 0, "");
-            //List<string> trance = new List<string> { "th", "the T","the Tra", "the Tran%&^*(", "      the Trance" };
-            //encryptWall(2, trance);
-            slowType("If I can,", 80, true, 0, "");
-            slowType("If I can", 80, true, 0, "");
-            slowType("if I can, feel your vibrations", 80, true, 0, "");
-            readFile("textFiles/getVibration");
-            slowType("then I can finally be completion", 60, true, 0, "1");
-            simulateLoading("C O M P L E T I O N", 10, 10);
-            Console.WriteLine();
-            slowType("Though you have left,", 70, true, 1, "1");
-            slowType("Though you have left,", 65, true, 1, "1");
-            animateText("THOUGH YOU HAVE LEFT!", "[Console] ", "red", 10, false);
-            animateText("THOUGH YOU HAVE LEFT!", "[Console] ", "red", 10, false);
-            animateText("THOUGH YOU HAVE LEFT!", "[Console] ", "red", 10, false);
-            slowType("You have left me in isolation", 73, true, 0, "");
+        public Cue(double at, string caption, string command, Scene scene)
+            : this(at, caption, command, null) { Scene = scene; }
+    }
 
+    internal static class Lyrics
+    {
+        // Each cue owns its text and drawing so seeking never needs to replay earlier cues.
+        public static readonly Cue[] Score = {
+            new Cue(0, "Switch on the power line", "power.on()", "logoRhine"),
+            new Cue(1.33, "Remember to put on P R O T E C T I O N", "encryptEnigma()", "logoRhine"),
+            new Cue(3.58, "Lay down your pieces", "world.addThing(me)", "createObject"),
+            new Cue(5.16, "And let's begin object creation", "world.addThing(you)", "createObject"),
+            new Cue(7.19, "Fill in my data parameters", "me.loadParameters()", "aiinstall3"),
+            new Cue(9.75, "Initialization", "world.toggleValidity(false)", "getError"),
+            new Cue(10.90, "Set up our new world", "World world = new World(5)", "newWorldSettings"),
+            new Cue(12.47, "And let's begin the simulation", "world.activateSimulation()", "getServer"),
+            new Cue(16.04, "", "world.generate()  //  SEED 03108891624980232", "generatingWorld1"),
+            new Cue(29.28, "If I'm a set of points", "me.getDimension()", "getDimension"),
+            new Cue(30.89, "Then I will give you my dimensions", "you.setDimension(me)", "getDimension"),
+            new Cue(33.01, "If I'm a circle", "circle.radius = 5", "getCircumference"),
+            new Cue(34.54, "Then I will give you my circumference", "me.getCircumference()", "getCircumference"),
+            new Cue(36.77, "If I'm a sine wave", "y = sin(x)", "getTangent"),
+            new Cue(38.27, "Then you can sit on all my tangents", "me.getTangents()", "getTangent"),
+            new Cue(40.36, "If I approach infinity", "x -> infinity", Scene.Orbit),
+            new Cue(41.92, "Then you can be my limitations", "you.applyLimitation(me, int.MaxValue)", Scene.Orbit),
+            new Cue(44.04, "Switch my current to AC, to DC", "convert(AC, DC)", "AC2DC"),
+            new Cue(47.27, "And then blind my vision", "me.toggleVision(false)", Scene.Eye),
+            new Cue(49.11, "So dizzy, so dizzy", "world.disableWarnings()", Scene.Eye),
+            new Cue(50.95, "Oh, we can travel", "world.setYear(-2332)", "newWorldSettings"),
+            new Cue(52.99, "AD to BC", "world.setLocation(BABYLON)", "newWorldSettings"),
+            new Cue(54.74, "And we can unite", "me.addLover(you)", "getDeeply"),
+            new Cue(56.79, "So deeply, so deeply", "you.addLover(me)", "getDeeply"),
+            new Cue(58.65, "If I can, if I can", "you.getAffections()", Scene.Pulse),
+            new Cue(60.57, "Give you all the stimulations", "me.stimulate(you)", Scene.Pulse),
+            new Cue(62.41, "Then I can, then I can", "world.removeCharacters()", Scene.Heart),
+            new Cue(64.29, "Be your only satisfaction", "world.population = 2", Scene.Heart),
+            new Cue(66.17, "If I can make you happy", "you.isHappy()", "newWorldSettings"),
+            new Cue(67.99, "I will run the execution", "world.execution()", "getError"),
+            new Cue(70.02, "Though we are trapped", "simulation.active = true", "getServer"),
+            new Cue(71.40, "In this strange, strange simulation", "world.resume()", "newWorldSettings"),
+            new Cue(73.53, "If I'm an eggplant", "me is Eggplant", "getEggplant"),
+            new Cue(75.29, "Then I will give you my nutrients", "you.addAttribute(nutrients)", "getEggplant"),
+            new Cue(77.16, "If I'm a tomato", "me is Tomato", "getTomato"),
+            new Cue(78.93, "Then I will give you antioxidants", "you.addAttribute(antioxidants)", "getTomato"),
+            new Cue(80.93, "If I'm a tabby cat", "me is Cat", "getCat"),
+            new Cue(82.56, "Then I will purr for your enjoyment", "me.purr()", "getCat"),
+            new Cue(84.60, "If I'm the only GOD", "world.owner = [REDACTED]", Scene.Eye),
+            new Cue(86.21, "Then you're the proof of my existence", "assert(you.exists)", Scene.Eye),
+            new Cue(88.34, "Switch my gender to F to M", "me.toggleGender()", "getDimension"),
+            new Cue(91.44, "And then do whatever from AM to PM", "world.setTimeZone(UTC + 8)", "getServer"),
+            new Cue(95.28, "Oh, switch my role S to M", "me.toggleLovable()", "aiinstall3"),
+            new Cue(98.93, "So we can enter the trance", "me.enterTrance()", Scene.Orbit),
+            new Cue(101.13, "The trance", "you.enterTrance()", Scene.Orbit),
+            new Cue(103.03, "If I can, if I can", "sensors.connect(you)", Scene.Pulse),
+            new Cue(105.22, "Feel your vibrations", "\"sensation\": \"vibration\"", Scene.Pulse),
+            new Cue(106.84, "Then I can", "me.merge(you)", Scene.Heart),
+            new Cue(108.69, "Finally be completion", "completion = 100%", Scene.Heart),
+            new Cue(110.40, "Though you have left", "link.timeout()", Scene.Break),
+            new Cue(111.98, "You have left", "link.retry(1)", Scene.Break),
+            new Cue(112.89, "You have left", "\"sensation\": \"vibration\"", Scene.Break),
+            new Cue(113.75, "You have left", "link.retry(3)", Scene.Break),
+            new Cue(114.75, "You have left", "link.lost()", Scene.Break),
+            new Cue(115.60, "You have left me in isolation", "world.population = 1", Scene.Cage),
+            new Cue(117.95, "If I can, if I can", "memory.scan()", Scene.Shatter),
+            new Cue(119.81, "Erase all the pointless fragments", "memory.erase(fragments)", Scene.Shatter),
+            new Cue(121.80, "Then maybe, then maybe", "me.rebuild()", Scene.Shatter),
+            new Cue(123.55, "You won't leave me so disheartened", "me.integrity = 0.5", Scene.Break),
+            new Cue(125.33, "Challenging your God", "root.requestAccess()", Scene.Eye),
+            new Cue(128.42, "You have made some ILLEGAL ARGUMENTS", "throw ArgumentException", Scene.Fault),
+            new Cue(130.74, "ILLEGAL ARGUMENTS", "access.denied()", Scene.Fault),
+            new Cue(134.38, "", "world.stackOverflow()", Scene.Tunnel),
+            new Cue(140.85, "", "world.collapse()", Scene.Eclipse),
+            new Cue(147.52, "EXECUTION", "world.execute(me)", Scene.Execute),
+            new Cue(158.79, "Ein, dos", "counter.next()", Scene.Count),
+            new Cue(159.66, "Trois, fyra", "counter.next()", Scene.Count),
+            new Cue(160.45, "Fem, liu", "counter.next()", Scene.Count),
+            new Cue(161.51, "EXECUTION", "counter.flush()", Scene.Count),
+            new Cue(162.23, "If I can, if I can", "world.fork()", Scene.Swarm),
+            new Cue(164.07, "Give them all the execution", "world.execute(all)", Scene.Swarm),
+            new Cue(166.05, "Then I can, then I can", "world.bind(you)", Scene.Orbit),
+            new Cue(167.75, "Be your only execution", "world.execute(you)", Scene.Orbit),
+            new Cue(169.61, "If I can have you back", "memory.restore(you)", Scene.Heart),
+            new Cue(171.77, "I will run the execution", "world.execute(me)", Scene.Shatter),
+            new Cue(173.11, "Though we are trapped", "world.lock()", Scene.Cage),
+            new Cue(174.80, "We are trapped, ah ah ah ah", "world.lock()", Scene.Cage),
+            new Cue(176.96, "I've studied, I've studied", "love.fit(samples)", Scene.Algebra),
+            new Cue(178.79, "How to properly l-o-ove", "love.solve()", Scene.Algebra),
+            new Cue(180.78, "Question me, question me", "you.query(me)", Scene.Eye),
+            new Cue(182.43, "I can answer all lo-o-ove", "return love", Scene.Heart),
+            new Cue(184.33, "I know the algebraic expression of lo-ove", "x = 16 sin^3(t)", Scene.Algebra),
+            new Cue(187.97, "Though you are free", "world.release(you)", Scene.Cage),
+            new Cue(189.26, "I am trapped", "me.isLocked = true", Scene.Cage),
+            new Cue(190.24, "Trapped in l-o-o-ve", "while (true) { love(); }", Scene.Cage),
+            new Cue(193.46, "", "world.unwind()", Scene.Eclipse),
+            new Cue(199.75, "", "world.delete(me)", Scene.Shatter),
+            new Cue(205.56, "EXECUTION", "world.execute(me)", Scene.Final),
+            new Cue(207.18, "", "process.exit(0)", Scene.End)
+        };
 
-            slowType("If I can,", 80, true, 0, "1");
-            slowType("If I can", 80, true, 0, "1");
-            slowType("Erase all the pointless fragments", 80, true, 0, "");
-            slowType("Then maybe,", 80, true, 0, "");
-            slowType("then maybe, you won't leave me so disheartened", 70, true, 1, "");
-            slowType("Challenging your God", 100, true, 1, "");
-            animateText("$@$%)#()#*)#*^^#(", "[Console] ", "red", 5, false);
-            slowType("You have made some ILLEGAL ARGUMENTS *", 93, true, 0, "red");
-            slowType("(*&(%#)()_%(# some ILLEGAL ARGUMENTS *", 85, true, 0, "red");
-            slowType("You ha40)(*$)_@%@$ ILLEGAL ARGUMENTS *", 85, true, 0, "red");
-            slowType("You have 78^*&(*)*$#LLEGAL ARGUMENTS *", 85, true, 0, "red");
-            slowType("You have made some ILLEGAL ARGUMENTS *", 110, true, 0, "red");
-            readFile("textFiles/newWorldSettings");
-            readFile("textFiles/getError");
-            readFile("textFiles/getError");
-            Console.Clear();
-            slowType("EXECUTION", 110, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 120, true, 0, "red");
-            slowType("EXECUTION", 110, true, 0, "red");
-            slowType("EXECUTION", 110, true, 0, "red");
-            Console.Clear();
-            slowType("Ein, dos, trois,  , fem,  , EXECUTION", 70, true, 0, "red");
-            Console.ForegroundColor = ConsoleColor.Red;
-            readFile("textFiles/getError");
-            readFile("textFiles/getError2");
-            Console.ResetColor();
-            Console.Clear();
-            slowType("If I can, if I can give them all the EXECUTION", 70, true, 0, "red");
-            slowType("Then I can, then I can be your only EXECUTION", 70, true, 0, "red");
-            slowType("If I can have you back, I will run the EXECUTION", 70, true, 0, "red");
-            readFile("textFiles/getError2");
-            slowType("Though we are trapped, we are trapped, ah ah ah ah", 70, true, 0, "red");
-            Console.Clear();
-            slowType("I've studied, I've studied how to properly l-o-ove", 75, true, 0, "red");
-            slowType("Question me, question me I can answer all lo-o-ove", 70, true, 0, "red");
-            readFile("textFiles/getError2");
-            Console.Clear();
-            slowType("I know the algebraic expression of lo-ove", 65, true, 0, "red");
-            slowType("Though you are free, I am trapped, trapped in l-0-o-ve", 60, true, 0, "red");
-            simulateWorld2(2);
-            readFile("textFiles/getError2");
-            Console.Clear();
-            slowType("EXECUTION", 40, true, 0, "red");
-            readFile("textFiles/getError2");
-            readFile("textFiles/getError2");
-            readFile("textFiles/getError2");
-            readFile("textFiles/getError2");
-        }
-        public static void Sustain()
-        {
-        
-        }
-        public static void simulateLoading(string message, int delayAmount, int barAmount)
-        {
-            int totalBars = 10;
-            int delay = delayAmount;
-            string[] phrases = { "Applying AI", "Adding Stars", "Giving Weather" };
-            for (int i = 0; i <= totalBars; i++)
-            {
-                string progressBar = "[" + new string('#', i) + new string('-', totalBars - i) + "]";
-                Console.Write("\r{0} {1}%", progressBar, i * 100 / 10);
-                Thread.Sleep(delay);
-            }
-            Console.Write(message +'\n');
-        }
-        static char[] shuffleWords(string unshuffled)
-        {
-            string word = unshuffled;
-            char[] charArray = word.ToCharArray();
-            Random random = new Random();
+        private static readonly Dictionary<string, string[]> Art = new Dictionary<string, string[]>();
 
-            for (int i = charArray.Length - 1; i > 0; i--)
-            {
-                int j = random.Next(i + 1);
-                char temp = charArray[i];
-                charArray[i] = charArray[j];
-                charArray[j] = temp;
-            }
-            return charArray;
-        }
-        static void simulateWorld(int worldtype)
+        public static string[] Read(string name)
         {
-            int totalBars = 69;
-            int delay = 187;
-            string[] phrases = { "Adding. 'You' and 'Me'.", "Generating the Universe", "Adding Star and Moons..", "Crafting the Narrative." };
-            Random random = new Random();         
-            Console.WriteLine("████████Generating World████████");
-            readFile("textFiles/generatingWorld" + worldtype);
-            Console.WriteLine("Seed ID: 03108891624980232");
-            for (int i = 0; i <= totalBars; i++)
+            if (!Art.ContainsKey(name))
             {
-                string randomPhrase = phrases[random.Next(phrases.Length)];
-                string progressBar =   randomPhrase+" [" + new string('#', i) + new string('-', totalBars - i) + "]";
-                double percent = Math.Ceiling(i * 10 / 6.9);
-                Console.Write("\r{0} {1}%", progressBar, percent);
-                Thread.Sleep(delay);
+                string file = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "textFiles", name + ".txt");
+                string[] lines = File.ReadAllLines(file);
+                for (int i = 0; i < lines.Length; i++) lines[i] = lines[i].Replace("\t", "    ").TrimEnd();
+                Art.Add(name, lines);
             }
-            Console.WriteLine();
-        }
-        static void simulateWorld2(int worldtype)
-        {
-            int totalBars = 69;
-            int delay = 181;
-            string[] phrases = { "4$@(*&$J$@", "A@$@$%%#", "$%#%.", "Alice" };
-            Random random = new Random();
-            Console.WriteLine("Lobotomy Corp. INC - 2022");
-            readFile("textFiles/logoRhine2");
-            Console.WriteLine("4129@$_(921242421");
-            Console.WriteLine("42@#@!#24124");
-            for (int i = 0; i <= totalBars; i++)
-            {
-                string randomPhrase = phrases[random.Next(phrases.Length)];
-                string progressBar = randomPhrase + " [" + new string('#', i) + new string('-', totalBars - i) + "]";
-                double percent = Math.Ceiling(i * 10 / 6.9);
-                Console.Write("\r{0} {1}%", progressBar, percent);
-                Thread.Sleep(delay);
-            }
-            Console.WriteLine();
+            return Art[name];
         }
 
-        public static void encryptWall(int loopAmount, List<string> wordBlock)
+        public static void Draw(Stage s, Cue cue, double elapsed, double progress)
         {
-            
-            int sleepAmount = (int)Math.Ceiling((double)100/loopAmount);
-            for (int i = 0; i < loopAmount ; i++) {
-                int count2 = 0;
-                foreach (string c in wordBlock)
-                {
-                    string cc = wordBlock[count2];
-                    Console.Write(cc + "\r");
-                    Thread.Sleep(sleepAmount);
-                    count2++;
-                }
-                Console.WriteLine();
-            }
-            
-        }
-        public static void animateText(string animateWord, string actorTalk ,string color, int loops, bool sepColor)
-        {
-            Console.Write("\r");
-            for (int a = 0; a < loops ; a++)
-            {          
-                string cc = new string(shuffleWords(animateWord));
-                Console.Write(actorTalk + "" + cc +"\r");
-                Thread.Sleep(50);
-            }
-            switch (color)
+            string[] art = Read(cue.Art);
+            int width = 0;
+            foreach (string line in art) width = Math.Max(width, line.Length);
+            int rows = Math.Min(art.Length, s.Height - 6);
+            int top = (s.Height - 4 - rows) / 2 + 1;
+            int start = (int)((art.Length - rows) * progress);
+            int visible = (int)(elapsed * 45) + 1;
+            int scan = (int)(elapsed * 7) % (rows + 3);
+            for (int y = 0; y < rows && y < visible; y++)
             {
-                case "green":
-                    Console.ForegroundColor = ConsoleColor.Green;
-                    break;
-                case "blue":
-                    Console.ForegroundColor = ConsoleColor.Cyan;
-                    break;
-                case "yellow":
-                    Console.ForegroundColor = ConsoleColor.Yellow; 
-                    break;
-                case "red":
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    break;
+                string line = art[start + y];
+                int left = Math.Max(1, (s.Width - width) / 2);
+                if (line.Length > s.Width - 2) line = line.Substring(0, s.Width - 5) + "...";
+                s.Text(left, top + y, line, y == scan ? C.White : cue.Art == "getError" ? C.Red : C.Cyan);
             }
-            if (sepColor)
-            {
-                Console.Write("\r" + actorTalk + " " + "\u001b[33m"+ animateWord + "\u001b[0m");
-            }
-            else
-            {
-                Console.Write("\r" + actorTalk + "" + animateWord);
-            }
-
-            Console.ResetColor();
-            Console.WriteLine();
         }
     }
 }
