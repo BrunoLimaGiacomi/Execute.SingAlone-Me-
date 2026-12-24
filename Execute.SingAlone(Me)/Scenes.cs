@@ -29,7 +29,7 @@ namespace Execute.SingAlone_Me_
             return n - Math.Floor(n);
         }
 
-        private static void Stars(Stage s, double t)
+        internal static void Stars(Stage s, double t)
         {
             for (int i = 0; i < s.Width * s.Height / 32; i++)
             {
@@ -37,7 +37,8 @@ namespace Execute.SingAlone_Me_
                 int x = (int)((Noise(i) * s.Width + t * (1 + d * 5)) % s.Width);
                 int y = 1 + (int)(Noise(i+510) * (s.Height - 5));
                 bool flare = Math.Sin(i + t * 3) > .965;
-                s.Put(x, y, flare ? '+' : d < .45 ? '.' : '\'', flare ? C.White : C.DarkGray);
+                s.Put(x, y, flare ? '+' : d < .45 ? '.' : '\'', flare ? (i%2 == 0 ? C.Yellow : C.White)
+                    : i%5==0 ? C.DarkMagenta : i%3==0 ? C.DarkCyan : C.DarkGray);
             }
         }
 
@@ -49,7 +50,7 @@ namespace Execute.SingAlone_Me_
                 int bars = (int)((s.Height-6)*.48*level);
                 for (int j = -bars; j <= bars; j++)
                 {
-                    C color = Math.Abs(j) >= bars-1 ? C.White : C.DarkCyan;
+                    C color = Math.Abs(j) >= bars-1 ? C.White : Math.Abs(j) > bars*.62 ? C.Magenta : C.DarkCyan;
                     s.Put(0, s.MidY+j, '=', color);
                     s.Put(s.Width-1, s.MidY+j, '=', color);
                 }
@@ -175,7 +176,7 @@ namespace Execute.SingAlone_Me_
             {
                 double a = angle + i*Tau/16;
                 double x = 15*Math.Cos(a), y = 2.9*Math.Sin(a);
-                C ink = y > 0 ? C.Cyan : C.DarkCyan;
+                C ink = y > 0 ? (x > 0 ? C.Magenta : C.Cyan) : (x > 0 ? C.DarkMagenta : C.DarkCyan);
                 s.Line(x, y-6, x, y+6, '|', ink);
                 double u = 15*Math.Cos(a+Tau/16), v = 2.9*Math.Sin(a+Tau/16);
                 s.Line(x, y-6, u, v-6, '=', ink);
@@ -204,7 +205,8 @@ namespace Execute.SingAlone_Me_
                     double r = Math.Sqrt((i-iris)*(i-iris)*.25 + y*y);
                     if (Math.Abs(y) > lid+.35) continue;
                     char c = Math.Abs(y) >= lid-.3 ? '#' : r < 2.7 ? ' ' : r < 5.8 ? "@=+:."[(int)(r*4+t*6)%5] : '.';
-                    s.Dot(i+shift, y, c, fault ? C.Red : r < 5.8 ? C.Cyan : C.White);
+                    s.Dot(i+shift, y, c, fault ? (r < 5.8 ? C.Yellow : C.Red)
+                        : r < 4 ? C.Magenta : r < 5.8 ? C.Cyan : c == '#' ? C.White : C.Blue);
                 }
             }
             s.Label(iris, 0, fault ? " ! " : " * ", C.Yellow);
@@ -301,8 +303,8 @@ namespace Execute.SingAlone_Me_
                 if (gone) s.Label(x, y, " -x- ", C.Red);
                 else
                 {
-                    s.Label(x, y-1, "(o)", C.White);
-                    s.Label(x, y, (i+(int)(age*4))%2==0 ? @"/|\" : @"\|/", C.Cyan);
+                    s.Label(x, y-1, "(o)", C.Yellow);
+                    s.Label(x, y, (i+(int)(age*4))%2==0 ? @"/|\" : @"\|/", i%2 == 0 ? C.Cyan : C.Magenta);
                     s.Label(x, y+1, @"/ \", C.Cyan);
                 }
             }

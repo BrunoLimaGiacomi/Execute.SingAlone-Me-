@@ -132,7 +132,49 @@ namespace Execute.SingAlone_Me_
             return Art[name];
         }
 
-        public static void Draw(Stage s, Cue cue, double elapsed, double progress)
+        private static C Ink(string art, char ch, int x, int y, int scan)
+        {
+            if (art == "logoRhine" || art == "user")
+            {
+                if (ch == '@')
+                    return y == scan ? C.White : x < 22 ? C.Cyan : C.Magenta;
+                if (ch == '-') return C.DarkCyan;
+                if (y == 0) return C.Yellow;
+            }
+            if (art == "getDeeply" && x < 19)
+                return y < 2 ? C.White : y == scan ? C.Yellow : x < 9 ? C.Cyan : C.Magenta;
+            if (ch == '\u2588') return C.Magenta;
+            if (char.IsDigit(ch)) return C.Yellow;
+            if ("()[]{};:<>/".IndexOf(ch) >= 0) return C.Magenta;
+            if (y == scan) return C.White;
+            if (art == "getError" || art == "aiinstall3") return y%3 == 0 ? C.Red : C.Yellow;
+            if (art == "getServer") return y < 3 ? C.Cyan : C.Green;
+            return y%2 == 0 ? C.Cyan : C.Green;
+        }
+
+        public static void Welcome()
+        {
+            int y = 0;
+            C original = Console.ForegroundColor;
+            foreach (string line in Read("user"))
+            {
+                int start = 0;
+                while (start < line.Length)
+                {
+                    int end = start+1;
+                    C color = Ink("user", line[start], start, y, -1);
+                    while (end < line.Length && Ink("user", line[end], end, y, -1) == color) end++;
+                    Console.ForegroundColor = color;
+                    Console.Write(line.Substring(start, end-start));
+                    start = end;
+                }
+                Console.WriteLine();
+                y++;
+            }
+            Console.ForegroundColor = original;
+        }
+
+        public static void Draw(Stage s, Cue cue, double t, double progress)
         {
             string[] art = Read(cue.Art);
             int width = 0;
@@ -140,14 +182,15 @@ namespace Execute.SingAlone_Me_
             int rows = Math.Min(art.Length, s.Height - 6);
             int top = (s.Height - 4 - rows) / 2 + 1;
             int start = (int)((art.Length - rows) * progress);
-            int visible = (int)(elapsed * 45) + 1;
-            int scan = (int)(elapsed * 7) % (rows + 3);
+            int visible = (int)((t-cue.At) * 45) + 1;
+            int scan = (int)(t * 7) % (rows + 3);
             for (int y = 0; y < rows && y < visible; y++)
             {
                 string line = art[start + y];
                 int left = Math.Max(1, (s.Width - width) / 2);
                 if (line.Length > s.Width - 2) line = line.Substring(0, s.Width - 5) + "...";
-                s.Text(left, top + y, line, y == scan ? C.White : cue.Art == "getError" ? C.Red : C.Cyan);
+                for (int x = 0; x < line.Length; x++)
+                    s.Put(left+x, top+y, line[x], Ink(cue.Art, line[x], x, start+y, start+scan));
             }
         }
     }

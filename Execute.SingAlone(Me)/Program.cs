@@ -113,7 +113,7 @@ namespace Execute.SingAlone_Me_
                     throw new InvalidOperationException("Playback needs a Windows console. Use --frame 113 for text output.");
                 if (args.Length == 0)
                 {
-                    foreach (string line in Lyrics.Read("user")) Console.WriteLine(line);
+                    Lyrics.Welcome();
                     Console.WriteLine(preview ? "No ghost.mp3 found. Starting silent preview." : "Mili / world.execute(me);");
                     Console.WriteLine("Enter or run world.exec  |  Space pauses  |  Esc exits");
                     Console.Write("> ");

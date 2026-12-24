@@ -17,7 +17,8 @@ namespace Execute.SingAlone_Me_
             double elapsed = t - cue.At;
             double next = index+1 < score.Length ? score[index+1].At : Duration;
             double progress = Math.Min(1, elapsed/(next-cue.At));
-            if (cue.Scene == Scene.Archive) Lyrics.Draw(stage, cue, elapsed, progress);
+            if (level < 0) level = .4 + .6*Math.Pow(Math.Cos((t-.27)*Math.PI*130/60), 6);
+            if (cue.Scene == Scene.Archive) Illustrations.Draw(stage, cue, t, progress, level);
             else
             {
                 int first = index, last = index;
@@ -25,7 +26,6 @@ namespace Execute.SingAlone_Me_
                 while (last+1 < score.Length && score[last+1].Scene == cue.Scene) last++;
                 double end = last+1 < score.Length ? score[last+1].At : Duration;
                 double age = t-score[first].At;
-                if (level < 0) level = .4 + .6*Math.Pow(Math.Cos((t-.27)*Math.PI*130/60), 6);
                 Scenes.Draw(stage, cue.Scene, t, age, Math.Min(1, age/(end-score[first].At)), level);
             }
 
@@ -43,10 +43,10 @@ namespace Execute.SingAlone_Me_
             stage.Center(h-4, "> " + command, fatal ? C.Yellow : C.Green);
             string line = cue.Caption;
             if (line.Length == 0 && cue.Art == "generatingWorld1")
-                line = "Generating world   " + (int)(100*progress) + "%";
+                line = "Generating world   " + (int)Math.Round(100*progress) + "%";
             int split = line.Length > w-2 ? line.LastIndexOf(' ', w-2) : -1;
-            int count = cue.Scene == Scene.Archive
-                ? Math.Min(line.Length, 1+(int)(line.Length*progress*2.7)) : line.Length;
+            bool typewriter = cue.Scene == Scene.Archive && cue.Art != "generatingWorld1";
+            int count = typewriter ? Math.Min(line.Length, 1+(int)(line.Length*progress*2.7)) : line.Length;
             line = line.Substring(0, count).PadRight(line.Length);
             if (split > 0)
             {

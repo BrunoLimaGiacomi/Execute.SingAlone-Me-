@@ -79,6 +79,8 @@
     <Compile Include="Timeline.cs" />
     <Compile Include="Stage.cs" />
     <Compile Include="Scenes.cs" />
+    <Compile Include="Illustrations.cs" />
+    <Compile Include="Sprites.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />

@@ -8,6 +8,22 @@ internal static class ScoreTest
         if (!ok) throw new Exception(message);
     }
 
+    static void CheckIllustration(Stage stage, double time)
+    {
+        Timeline.Render(stage, time, true);
+        string before = stage.ToString();
+        int stride = stage.Width + Environment.NewLine.Length;
+        int length = stride*(stage.Height-5);
+        var colors = new System.Collections.Generic.HashSet<ConsoleColor>();
+        for (int y = 1; y < stage.Height-4; y++)
+            for (int x = 0; x < stage.Width; x++)
+                if (before[y*stride+x] != ' ') colors.Add(stage.InkAt(x,y));
+        Check(colors.Count >= 4, "Too few colors at " + time);
+        Timeline.Render(stage, time+.45, true);
+        Check(before.Substring(stride, length) != stage.ToString().Substring(stride, length),
+            "Static illustration at " + time);
+    }
+
     static void Main()
     {
         double last = -1;
@@ -21,6 +37,8 @@ internal static class ScoreTest
         foreach (int[] size in new[] { new[] {40,14}, new[] {80,25}, new[] {160,50} })
         {
             var stage = new Stage(size[0], size[1]);
+            foreach (double time in new[] { 19.0, 30.2, 34.2, 37.7, 44.8, 51.4, 72.0, 74.4, 78.0, 81.3 })
+                CheckIllustration(stage, time);
             string previous = "";
             int stillFrames = 0;
             for (int tick = 0; tick < Timeline.Duration*10; tick++)

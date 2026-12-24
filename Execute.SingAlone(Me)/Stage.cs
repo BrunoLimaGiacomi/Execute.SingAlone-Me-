@@ -52,6 +52,11 @@ namespace Execute.SingAlone_Me_
             cells[pos].Ink = (ushort)ink;
         }
 
+        internal ConsoleColor InkAt(int x, int y)
+        {
+            return (ConsoleColor)cells[y*Width+x].Ink;
+        }
+
         public void Text(int x, int y, string label, ConsoleColor ink)
         {
             for (int i = 0; i < label.Length; i++) Put(x + i, y, label[i], ink);
